@@ -1,0 +1,14 @@
+artifact_uri: c:\Users\USUARIO\Desktop\MD\dpinoc00_practica3\mlruns/826350829111009889/1c0af0fc74d0449ca2ca2e1ef638eeaf/artifacts
+end_time: 1795649861921
+entry_point_name: ''
+experiment_id: '826350829111009889'
+lifecycle_stage: active
+run_id: 1c0af0fc74d0449ca2ca2e1ef638eeaf
+run_name: gmm_k5
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1795649851732
+status: 3
+tags: []
+user_id: USUARIO

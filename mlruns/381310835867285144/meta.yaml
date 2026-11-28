@@ -1,0 +1,9 @@
+artifact_location: c:\Users\USUARIO\Desktop\MD\dpinoc00_practica3\mlruns/381310835867285144
+creation_time: 1795649782472
+effective_trace_archival_retention: null
+experiment_id: '381310835867285144'
+last_update_time: 1795649782472
+lifecycle_stage: active
+name: kmeans_BBVA_ej9
+trace_location: null
+workspace: default

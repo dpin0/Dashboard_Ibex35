@@ -1,0 +1,14 @@
+artifact_uri: c:\Users\USUARIO\Desktop\MD\dpinoc00_practica3\mlruns/929567963487588518/6c6a5a504d45427c9e0e7501788aba29/artifacts
+end_time: 1795649778626
+entry_point_name: ''
+experiment_id: '929567963487588518'
+lifecycle_stage: active
+run_id: 6c6a5a504d45427c9e0e7501788aba29
+run_name: kmeans_k2
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1795649778276
+status: 3
+tags: []
+user_id: USUARIO

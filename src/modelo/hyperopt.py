@@ -12,11 +12,13 @@ def buscar_mejor_k(df, experimento: str, empresa: str, k_min: int = 2, k_max: in
     mlflow.set_experiment(experimento)
     espacio = {"k": hp.quniform("k", k_min, k_max, 1)}
 
+    cache = {}
+    
     def objetivo(params):
         k = int(params["k"])
+        if k in cache:   # k repetido: mismo resultado (seed fija), no se crea otra run
+            return {"loss": cache[k], "status": STATUS_OK}
         with mlflow.start_run(run_name=f"kmeans_k{k}"):
-            # SEED 1 (modelo): fija la inicialización de los centroides de KMeans en Spark;
-            # mismo k + mismas features => siempre el mismo clustering.
             modelo = kmeans.entrenar(df, k, seed=SEED_MODELO)
             db = kmeans.davies_bouldin(modelo.transform(df))
             mlflow.log_param("k", k)
@@ -24,7 +26,8 @@ def buscar_mejor_k(df, experimento: str, empresa: str, k_min: int = 2, k_max: in
             mlflow.log_param("seed_modelo", SEED_MODELO)
             mlflow.log_param("seed_hyperopt", SEED_HYPEROPT)
             mlflow.log_metric("davies_bouldin", db)
-        return {"loss": db, "status": STATUS_OK}   # menor es mejor: se minimiza directamente
+        cache[k] = db
+        return {"loss": db, "status": STATUS_OK}
 
     trials = Trials()
     # SEED 42 (Hyperopt): fija (rstate) qué valores de k propone TPE en cada iteración,

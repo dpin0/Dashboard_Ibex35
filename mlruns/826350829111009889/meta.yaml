@@ -1,9 +1,0 @@
-artifact_location: c:\Users\USUARIO\Desktop\MD\dpinoc00_practica3\mlruns/826350829111009889
-creation_time: 1795649822027
-effective_trace_archival_retention: null
-experiment_id: '826350829111009889'
-last_update_time: 1795649822027
-lifecycle_stage: active
-name: gmm_BBVA_ej9
-trace_location: null
-workspace: default

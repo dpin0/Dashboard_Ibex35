@@ -1,10 +1,9 @@
-#ejercicio 9 - práctica 3
-# Clustering de días tranquilos vs volátiles 
+#ejercicio 9 - práctica 3 - Clustering de días tranquilos vs volátiles 
 
 import mlflow
 import mlflow.spark
-from src.modelo import kmeans as modelo_kmeans
-from src.modelo import gaussian_mixture as modelo_gmm
+from src.modelo import kmeans 
+from src.modelo import gaussian_mixture 
 from src.modelo.leer_gold import leer_tabla
 from src.modelo.estadisticas import preparar_derivadas, perfil_clusters
 from src.modelo.ejercicios_pract3.config_pract3 import VALOR_EMPRESA, MLFLOW_URI, TABLA_HECHOS, COL_TICKER, EXPERIMENTO_EJ9_KMEANS, COLS_BASE_CORR, EXPERIMENTO_EJ9_GMM, KS_EJ9, FEATURES_EJ9, SEED_MODELO
@@ -15,16 +14,16 @@ def ejercicio9_3(spark, empresa: str = VALOR_EMPRESA) -> dict:
     crudo = leer_tabla(spark, TABLA_HECHOS).filter(F.col(COL_TICKER) == empresa)
     df = preparar_derivadas(crudo, COLS_BASE_CORR).cache()
 
-    algoritmos = {"kmeans": (EXPERIMENTO_EJ9_KMEANS, modelo_kmeans.entrenar),
-                  "gmm": (EXPERIMENTO_EJ9_GMM, modelo_gmm.entrenar)}
+    algoritmos = {"kmeans": (EXPERIMENTO_EJ9_KMEANS, kmeans.entrenar),
+                  "gmm": (EXPERIMENTO_EJ9_GMM, gaussian_mixture.entrenar)}
     resultados, mejor = [], None
     for nombre, (experimento, entrenar) in algoritmos.items():
-        mlflow.set_experiment(experimento)            # un experimento por algoritmo y dato
+        mlflow.set_experiment(experimento) # exp por algoritmo y dato
         for k in KS_EJ9:
             with mlflow.start_run(run_name=f"{nombre}_k{k}") as run:
                 modelo = entrenar(df, k, SEED_MODELO, FEATURES_EJ9)   # seed fija
                 pred = modelo.transform(df)
-                db = modelo_kmeans.davies_bouldin(pred)
+                db = kmeans.davies_bouldin(pred)
                 mlflow.log_param("algoritmo", nombre)
                 mlflow.log_param("k", k)
                 mlflow.log_param("empresa", empresa)
@@ -32,7 +31,7 @@ def ejercicio9_3(spark, empresa: str = VALOR_EMPRESA) -> dict:
                 mlflow.log_param("features", ",".join(FEATURES_EJ9))
                 mlflow.log_metric("davies_bouldin", db)
                 if nombre == "gmm":
-                    mlflow.log_metric("log_likelihood", modelo_gmm.log_likelihood(modelo))
+                    mlflow.log_metric("log_likelihood", gaussian_mixture.log_likelihood(modelo))
                 mlflow.spark.log_model(modelo, "model")
             resultados.append({"algoritmo": nombre, "k": k, "davies_bouldin": db,
                                "run_id": run.info.run_id})

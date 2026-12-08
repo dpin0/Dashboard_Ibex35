@@ -1,8 +1,8 @@
 artifact_location: c:\Users\USUARIO\Desktop\MD\dpinoc00_practica3\mlruns/0
-creation_time: 1795648525005
+creation_time: 1795960090204
 effective_trace_archival_retention: null
 experiment_id: '0'
-last_update_time: 1795648525005
+last_update_time: 1795960090204
 lifecycle_stage: active
 name: Default
 trace_location: null

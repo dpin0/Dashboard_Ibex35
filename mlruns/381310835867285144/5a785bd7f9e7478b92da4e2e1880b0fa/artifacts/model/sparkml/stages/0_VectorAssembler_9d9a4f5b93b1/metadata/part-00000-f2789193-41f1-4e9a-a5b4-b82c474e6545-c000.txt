@@ -1,1 +1,0 @@
-{"class":"org.apache.spark.ml.feature.VectorAssembler","timestamp":1795649793123,"sparkVersion":"4.0.1","uid":"VectorAssembler_9d9a4f5b93b1","paramMap":{"outputCol":"features","inputCols":["Return","RangeOpen","Volume","Sentimiento"]},"defaultParamMap":{"outputCol":"VectorAssembler_9d9a4f5b93b1__output","handleInvalid":"error"}}

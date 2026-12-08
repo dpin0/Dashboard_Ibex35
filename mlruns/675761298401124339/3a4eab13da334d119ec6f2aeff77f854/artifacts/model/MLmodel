@@ -1,0 +1,21 @@
+artifact_path: model
+flavors:
+  python_function:
+    data: sparkml
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.spark
+    python_version: 3.11.17
+  spark:
+    code: null
+    model_class: pyspark.ml.pipeline.PipelineModel
+    model_data: sparkml
+    pyspark_version: 4.0.1
+mlflow_version: 3.18.0
+model_id: null
+model_size_bytes: 10122
+model_uuid: 011b007f26654c309f8c783bfe4598b8
+prompts: null
+run_id: 3a4eab13da334d119ec6f2aeff77f854
+utc_time_created: '2026-11-29 13:52:30.541719'

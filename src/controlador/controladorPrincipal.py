@@ -45,7 +45,7 @@ from src.vista.vistas_pract1.vista_ejercicio12 import mostrar_ejercicio_12
 from src.vista.vistas_pract1.vista_ejercicio13 import mostrar_ejercicio_13
 
 
-# Práctica 4
+# Práctica 3
 
 from src.modelo.ejercicios_pract3.ejercicio1_3 import ejercicio1_3
 from src.modelo.ejercicios_pract3.ejercicio2_3 import ejercicio2_3
@@ -66,6 +66,20 @@ from src.vista.vistas_pract3.vista_ejercicio6_3 import mostrar_ejercicio6_3
 from src.vista.vistas_pract3.vista_ejercicio7_3 import mostrar_ejercicio7_3
 from src.vista.vistas_pract3.vista_ejercicio8_3 import mostrar_ejercicio8_3
 from src.vista.vistas_pract3.vista_ejercicio9_3 import mostrar_ejercicio9_3
+
+# Práctica 4
+
+from src.modelo.ejercicios_pract4.ejercicio1_4 import ejercicio1_4
+from src.modelo.ejercicios_pract4.ejercicio3_4 import ejercicio3_4
+from src.modelo.ejercicios_pract4.ejercicio4_4 import ejercicio4_4
+from src.modelo.ejercicios_pract4.ejercicio5_4 import ejercicio5_4
+
+from src.vista.vistas_pract4.vista_ejercicio1_4 import mostrar_ejercicio1_4
+from src.vista.vistas_pract4.vista_ejercicio2_4 import mostrar_ejercicio2_4
+from src.vista.vistas_pract4.vista_ejercicio3_4 import mostrar_ejercicio3_4
+from src.vista.vistas_pract4.vista_ejercicio4_4 import mostrar_ejercicio4_4
+from src.vista.vistas_pract4.vista_ejercicio5_4 import mostrar_ejercicio5_4
+
 
 def ControladorPrincipal():
     print(">>> Controlador iniciado")
@@ -152,7 +166,7 @@ def ControladorPrincipal():
         # Ejercicio 13
         resultados_13 = ejercicio13(spark_session)
         mostrar_ejercicio_13(resultados_13)
-        '''
+        
     #PRÁCTICA 3
         
         from src.modelo.leer_gold import cargar_apertura_cierre
@@ -194,6 +208,27 @@ def ControladorPrincipal():
         # Ejercicio 9
         resultados9_3 = ejercicio9_3(spark_session)
         mostrar_ejercicio9_3(resultados9_3)
+        '''
+        
+    # PRÁCTICA 4 (arrancar antes `python data/datos.py` en otro terminal)
+        
+        # Ejercicio 1
+        resultados1_4 = ejercicio1_4()
+        mostrar_ejercicio1_4(resultados1_4)
+        
+        # Ejercicios 2 y 3 (misma sesión de streaming (pprint + inactividad + consolidación))
+        resultados3_4 = ejercicio3_4(spark_session)
+        mostrar_ejercicio2_4(resultados3_4["sesion"])
+        mostrar_ejercicio3_4(resultados3_4)
+        
+        if resultados3_4["n_filas"] == 0:
+            print("No se recibieron datos: ¿está datos.py en marcha?")
+        else:
+            # Ejercicio 4
+            mostrar_ejercicio4_4(ejercicio4_4(resultados3_4["df"]))
+        
+            # Ejercicio 5
+            mostrar_ejercicio5_4(ejercicio5_4(spark_session, resultados3_4["df"]))
     
         print("FIN")
             
